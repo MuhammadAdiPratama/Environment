@@ -1,0 +1,431 @@
+:root {
+  --primary: #2C7DA0;
+  --secondary: #A9D6E5;
+  --accent: #F77F00;
+  --dark: #1B3A4B;
+  --light: #F1F9FF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==================== BOOTSTRAP OVERRIDES ==================== */
+.btn-success,
+.bg-success,
+.text-success,
+.border-success,
+.badge.bg-success,
+.progress-bar.bg-success {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+  border-color: var(--primary) !important;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: var(--dark) !important;
+  border-color: var(--dark) !important;
+}
+
+.text-success {
+  color: var(--primary) !important;
+}
+
+/* Optional: override btn-primary for consistency */
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--dark) !important;
+  border-color: var(--dark) !important;
+}
+
+/* ==================== HEADER & NAVBAR ==================== */
+#mainHeader {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  z-index: 1050;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--light);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#mainHeader.scrolled {
+  top: 0;
+  width: 100%;
+  border-radius: 0;
+}
+
+.topbar {
+  background-color: var(--dark);
+  color: var(--light);
+  font-size: 13px;
+  padding: 8px 25px;
+  transition: max-height 0.3s, opacity 0.3s;
+  overflow: hidden;
+  max-height: 40px;
+}
+
+#mainHeader.scrolled .topbar {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+.navbar-brand {
+  color: var(--primary) !important;
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.nav-item:hover {
+  font-size: 20px;
+  color: var(--dark);
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.nav-item {
+  font-size: 17px;
+}
+
+.btn-donate {
+  background-color: var(--accent);
+  color: var(--light);
+  border-radius: 4px;
+  padding: 8px 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-donate:hover {
+  background-color: var(--dark);
+  color: var(--light);
+}
+
+/* ==================== HERO CAROUSEL ==================== */
+.hero-slide {
+  height: 100vh;
+  min-height: 600px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.carousel-item {
+  transition: transform 1.2s ease-in-out, opacity 1.2s ease-in-out;
+}
+
+.hero-content {
+  z-index: 2;
+  max-width: 800px;
+}
+
+/* ==================== ABOUT SECTION ==================== */
+.h2-tujuan {
+  color: var(--dark);
+}
+
+.p-tujuan {
+  text-align: justify;
+}
+
+.about-img {
+  width: 700px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: fill;
+  border-radius: 15px;
+}
+
+.tab-container {
+  background-color: var(--secondary);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.tombol {
+  border: none;
+  width: 100px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.tombol:hover,
+.tombol.active {
+  background-color: var(--primary) !important;
+  color: var(--light) !important;
+}
+
+.button:hover {
+  background-color: var(--dark) !important;
+  color: var(--light) !important;
+}
+
+/* ==================== CARD CONTAINER (OVERLAY) ==================== */
+.card-container {
+  height: 280px;
+  cursor: pointer;
+}
+
+.img-zoom {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(44, 125, 160, 0.85) 0%, rgba(27, 58, 75, 0.8) 60%, transparent 100%);
+}
+
+.zoomed {
+  transform: scale(1.1);
+}
+
+/* ==================== EVENT CAROUSEL ==================== */
+#eventCarousel .carousel-item {
+  transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+#eventCarousel .card-wrapper {
+  padding: 0 12px;
+  height: 100%;
+}
+
+.nav-arrow {
+  font-size: 1.2rem;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  border: none;
+  background-color: var(--primary);
+  color: var(--light);
+}
+
+.nav-arrow:hover {
+  background-color: var(--dark) !important;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  display: none;
+}
+
+/* ==================== GALLERY ==================== */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 1/1;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(44, 125, 160, 0.7), rgba(27, 58, 75, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--light);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.static-text {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: var(--light);
+  z-index: 3;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.plus-icon {
+  font-size: 3rem;
+  color: var(--light);
+}
+
+.fs-15 {
+  font-size: 15px;
+}
+
+/* ==================== VOLUNTEER SECTION ==================== */
+.volunteer-card {
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.volunteer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(44, 125, 160, 0.85) 0%, rgba(27, 58, 75, 0.5) 40%, transparent 100%);
+  transition: 0.3s ease;
+}
+
+.social-icons {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.3s ease;
+}
+
+.volunteer-card:hover .volunteer-overlay {
+  background: rgba(27, 58, 75, 0.7);
+}
+
+.volunteer-card:hover .social-icons {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== BACK TO TOP ==================== */
+.back-to-top {
+  position: fixed;
+  visibility: visible;
+  bottom: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  background-color: var(--primary);
+  color: var(--light);
+  border-radius: 4px;
+  transition: all 0.4s;
+  z-index: 999;
+  text-decoration: none;
+  font-size: 24px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top:hover {
+  background-color: var(--dark);
+  color: var(--light);
+  transform: translateY(-5px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 991px) {
+  #mainHeader {
+    width: 100%;
+    top: 0;
+    border-radius: 0;
+  }
+  .hero-slide {
+    height: 80vh;
+  }
+  .display-2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* ==================== ADDITIONAL OVERRIDES FOR HARDCODED COLORS ==================== */
+/* Replace any remaining hardcoded colors with CSS variables */
+.bg-light {
+  background-color: var(--light) !important;
+}
+
+.text-muted {
+  color: var(--dark) !important;
+  opacity: 0.8;
+}
+
+.btn-light {
+  background-color: var(--light) !important;
+  color: var(--dark) !important;
+  border-color: var(--secondary) !important;
+}
+
+.btn-light:hover {
+  background-color: var(--secondary) !important;
+  color: var(--dark) !important;
+}
+
+.card.border-0.shadow-sm,
+.card.border-0 {
+  background-color: var(--light);
+}
+
+.progress {
+  background-color: var(--secondary) !important;
+}
+
+.progress-bar {
+  background-color: var(--primary) !important;
+}
+
+/* Fix for badge bg-primary (already ok) but ensure contrast */
+.badge.bg-primary {
+  background-color: var(--primary) !important;
+  color: var(--light) !important;
+}
+
+/* Ensure footer and dark backgrounds use var(--dark) */
+footer {
+  background-color: var(--dark) !important;
+}
+
+footer .text-secondary {
+  color: var(--secondary) !important;
+}
+
+/* Volunteer section background */
+section[style*="background-color: #e9f5e9"] {
+  background-color: var(--light) !important;
+}
+
+/* Tab container inside about - already uses var(--secondary) */
+/* Fix any remaining greenish tints */
+.btn-success:active,
+.btn-success:visited {
+  background-color: var(--primary) !important;
+}
+
+/* Override inline style gradient for hero slides if possible (cannot change inline, but this is for consistency) */
+/* Note: Inline gradients remain, but we override only what's possible via CSS */
